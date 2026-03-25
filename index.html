@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+    
+<head>
+    <!-- ===== META ESSENTIEL ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Cahier des charges complet pour créer une application FilmFlow avec HTML, CSS, JavaScript et API TMDB. Projet CCP1 Développement Web.">
+    <meta name="keywords" content="FilmFlow, projet web, JavaScript, HTML CSS, TMDB API, développement web, CCP1, formation développeur">
+    <meta name="author" content="Jean-Claude Lugo">
+    <meta name="robots" content="index, follow">
+
+    <!-- ===== SEO TECHNIQUE ===== -->
+    <!-- <link rel="canonical" href="https://ton-site.com/"> -->
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- ===== OPEN GRAPH (Facebook, LinkedIn, Discord) ===== -->
+    <meta property="og:title" content="FilmFlow - Projet CCP1">
+    <meta property="og:description" content="Créez une application Netflix-like avec API TMDB. Cahier des charges complet pour développeurs web.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ton-site.com/">
+    <meta property="og:image" content="https://ton-site.com/preview.jpg">
+
+    <!-- ===== TWITTER CARD ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FilmFlow">
+    <meta name="twitter:description" content="Projet complet CCP1 - Application Netflix avec JavaScript et API">
+    <meta name="twitter:image" content="https://ton-site.com/preview.jpg">
+
+    <!-- ===== PWA / MOBILE ===== -->
+    <meta name="theme-color" content="#dc143c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Netflix PRO">
+
+    <!-- ===== FAVICON ===== -->
+    <link rel="icon" type="image/png" href="images/favicon.webp">
+    <link rel="apple-touch-icon" href="/images/icon-192.png">
+
+    <!-- ===== PERFORMANCE ===== -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ===== STRUCTURED DATA (SEO AVANCÉ) ===== -->
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FilmFlow",
+    "url": "https://ton-site.com/",
+    "description": "Application web de films avec API TMDB pour projet CCP1 développement web",
+    "author": {
+        "@type": "Person",
+        "name": "Jean-Claude Lugo"
+    }
+    }
+    </script>
+        
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+
+    <title>FilmFlow - Cahier des charges CCP1 Développement Web</title>
+    
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root {
+            --primary: #dc143c;
+            --primary-dark: #a00a2e;
+            --primary-light: #ff6b6b;
+            --secondary: #0f0f0f;
+            --secondary-light: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-dark: #0f0f0f;
+            --accent: #ffc107;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light-bg: #f8f9fa;
+            --border-color: rgba(220, 20, 60, 0.2);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 1rem;
+            min-height: 100vh;
+        }
+
+        /* Assure que tous les textes sont au minimum 0.95rem */
+        p, span, li, a, button, input, textarea, select, label, h1, h2, h3, h4, h5, h6 {
+            font-size: clamp(0.95rem, 2vw, 1.25rem);
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+        h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 600; }
+        h3 { font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 600; }
+        h4 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 500; }
+        h5 { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 500; }
+        h6 { font-size: clamp(0.95rem, 1.8vw, 1.1rem); font-weight: 500; }
+
+        /* ===== ACCESSIBILITÉ - CONTRASTE PARFAIT ===== */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        a:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        button, .btn {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:focus, .btn:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: rgba(15, 15, 15, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-lg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: var(--primary) !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .navbar-brand i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+            background: rgba(255, 193, 7, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--accent) !important;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: clamp(3rem, 10vw, 6rem) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-20px) translateX(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: var(--text-dark);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-button:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 193, 7, 0.4);
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .cta-button:focus {
+            outline: 2px solid var(--text-dark);
+            outline-offset: 2px;
+        }
+
+        /* ===== CONTENU PRINCIPAL ===== */
+        .section {
+            padding: clamp(2rem, 8vw, 4rem) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== CARTES FONCTIONNALITÉS ===== */
+        .feature-card {
+            background: var(--secondary-light);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: clamp(1.5rem, 3vw, 2rem);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(220, 20, 60, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-text {
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            color: var(--text-secondary);
+            flex-grow: 1;
+        }
+
+        /* ===== LISTES & CONTENUS ===== */
+        ul, ol {
+            margin-left: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            line-height: 1.7;
+        }
+
+        .requirement-item {
+            background: rgba(255, 193, 7, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: clamp(0.75rem, 2vw, 1.25rem);
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+        }
+
+        .requirement-item strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ===== BADGES & TAGS ===== */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: rgba(220, 20, 60, 0.2);
+            color: var(--accent);
+            border-radius: 1rem;
+            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge.success {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .badge.primary {
+            background: rgba(220, 20, 60, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: clamp(0.5rem, 2vw, 2rem);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            margin-left: clamp(3rem, 6vw, 4rem);
+            margin-bottom: 2rem;
+            position: relative;
+            padding: clamp(1rem, 2vw, 1.5rem);
+            background: var(--secondary-light);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: clamp(-2rem, -4vw, -2.5rem);
+            top: clamp(1.5rem, 3vw, 2rem);
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--secondary);
+        }
+
+        .timeline-title {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            color: var(--text-secondary);
+        }
+
+        /* ===== TABLEAU DE CONTENU ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        th {
+            background: rgba(220, 20, 60, 0.2);
+            border: 1px solid var(--border-color);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        td {
+            border: 1px solid var(--border-color);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background: rgba(220, 20, 60, 0.1);
+        }
+
+        /* ===== FORMULAIRE ===== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            color: var(--text-secondary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: clamp(0.5rem, 1vw, 0.75rem);
+            background: var(--secondary-light);
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--secondary);
+            border-top: 1px solid var(--border-color);
+            padding: clamp(2rem, 5vw, 3rem) 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            color: var(--text-secondary);
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        /* ===== BOX HIGHLIGHTS ===== */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.15), rgba(255, 193, 7, 0.1));
+            border-left: 4px solid var(--primary);
+            padding: clamp(1rem, 2vw, 1.5rem);
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: var(--accent);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .navbar-collapse {
+                margin-top: 1rem;
+            }
+
+            .nav-link {
+                padding: 0.5rem 0 !important;
+                margin: 0.25rem 0 !important;
+            }
+
+            .section {
+                padding: 1.5rem 0;
+            }
+
+            .cta-button {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+
+            .timeline::before {
+                left: 0.25rem;
+            }
+
+            .timeline-item::before {
+                left: clamp(-1rem, -2vw, -1.5rem);
+            }
+
+            .timeline-item {
+                margin-left: clamp(2rem, 4vw, 2.5rem);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 0.95rem;
+            }
+
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.4rem; }
+            h3 { font-size: 1.2rem; }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .section {
+                padding: 1rem 0;
+            }
+
+            .feature-card {
+                padding: 1rem;
+            }
+
+            ul, ol {
+                margin-left: 1.5rem;
+            }
+        }
+
+        /* ===== IMPRESSION ===== */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .navbar, footer, .cta-button {
+                display: none;
+            }
+
+            a {
+                text-decoration: underline;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* ===== SCROLL TO TOP ===== */
+        #scrollToTop {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 3rem;
+            height: 3rem;
+            background: var(--primary);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        #scrollToTop:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+        }
+
+        #scrollToTop.show {
+            display: flex;
+        }
+
+        /* ===== BACK TO TOP RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            #scrollToTop {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* ===== HERO FLEX LAYOUT ===== */
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* IMAGE */
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: clamp(180px, 25vw, 320px);
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            
+            /* Animation douce */
+            animation: floatImage 4s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        /* Effet au survol */
+        .hero-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* TEXTE */
+        .hero-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-image img {
+            box-shadow: 0 0 25px rgba(220, 20, 60, 0.6);
+        }
+
+        /* ===== ANIMATION LÉGÈRE ===== */
+        @keyframes floatImage {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+        }
+
+        /* ===== SCROLLBAR CHROME ONLY (WEBKIT) ===== */
+
+        /* Largeur de la barre */
+        ::-webkit-scrollbar {
+            width: 12px;
+            
+        }
+
+        /* Fond de la scrollbar */
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(
+                180deg,
+                #0f0f0f,     /* secondary */
+                #1a1a1a      /* secondary-light */
+            );
+            border-radius: 10px;
+        }
+
+        /* Curseur (thumb) */
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(
+                180deg,
+                #dc143c,     /* primary */
+                #ff6b6b,     /* primary-light */
+                #ffc107      /* accent */
+            );
+            border-radius: 10px;
+            border: 2px solid #0f0f0f;
+
+            transition: all 0.3s ease;
+            height: 91px;
+        }
+
+        /* Effet au survol */
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(
+                180deg,
+                #ff6b6b,
+                #ffc107,
+                #dc143c
+            );
+
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+        }
+
+        /* Effet quand on clique */
+        ::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(
+                180deg,
+                #a00a2e,     /* primary-dark */
+                #dc143c,
+                #ffc107
+            );
+        }
+
+        /* Coins (si scrollbar horizontale + verticale) */
+        ::-webkit-scrollbar-corner {
+            background: #0f0f0f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ BARRE DE NAVIGATION ================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" role="navigation">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-film"></i>FilmFlow
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#introduction">Introduction</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#specifications">Spécifications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fonctionnalites">Fonctionnalités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#criteres">Critères</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#timeline">Timeline</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#conclusion">Conclusion</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- ============ BARRE DE NAVIGATION ================== -->
+
+
+
+    <!-- ===== SECTION BANNIÈRE DE LA PAGE ===== -->
+    <section class="hero" id="home" role="banner">
+        <div class="container">
+            <div class="hero-flex">
+
+                <!-- IMAGE À GAUCHE -->
+                <div class="hero-image">
+                    <img src="images/favicon.webp" alt="FilmFlow Logo">
+                </div>
+
+                <!-- TEXTE À DROITE -->
+                <div class="hero-content">
+                    <h1>
+                        <i class="fas fa-clapperboard"></i>
+                        FilmFlow
+                    </h1>
+                    <p>Cahier des charges complet | Compétences CCP 1 <br> - Développement Web et Web Mobile -</p>
+                    <p style="font-size: clamp(1rem, 1.8vw, 1.1rem); opacity: 0.9;">
+                        Niveau 5 | Titre Professionnelle <span id="an"></span>
+                    </p>
+                    <a href="#specifications" class="cta-button">
+                        <i class="fas fa-arrow-down"></i> Découvrir le cahier des charges
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ===== SECTION BANNIÈRE DE LA PAGE ===== -->
+
+
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <main class="container my-5" role="main">
+
+        <!-- ===== INTRODUCTION ===== -->
+        <section class="section" id="introduction">
+            <div class="section-title">
+                <i class="fas fa-lightbulb"></i>
+                <h2>🎯 Introduction & contexte</h2>
+            </div>
+            
+            <div class="highlight-box">
+                <p style="font-size: clamp(1rem, 2vw, 1.1rem); margin-bottom: 0;">
+                    <strong>Bienvenue dans votre projet de certification CCP 1 !</strong>
+                </p>
+            </div>
+
+            <p style="font-size: clamp(0.95rem, 2vw, 1.1rem); margin-bottom: 1.5rem;">
+                Ce projet a pour objectif de valider vos compétences en 
+                <strong>développement front-end</strong> selon les critères officiels du titre professionnel de niveau 5 pour 
+                <span id="annee"></span>.
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📚 Compétences ciblées (CCP 1)</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>Maquetter une application :</strong> <br> Créer une interface utilisateur responsive et accessible</li>
+                <li><strong>Réaliser une interface utilisateur avec HTML5 et CSS3 :</strong> <br> Structurer et styliser une application web</li>
+                <li><strong>Développer la partie dynamique d'une interface web :</strong> <br> Intégrer JavaScript pour l'interactivité</li>
+                <li><strong>Mettre en place une gestion de contenu :</strong> <br> Utiliser les API et localStorage</li>
+                <li><strong>Assurer la qualité et la performance :</strong> <br> Tests, optimisation, accessibilité</li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🎬 Description du projet</h3>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                Vous devez créer une <strong>application web de recherche de films</strong> de type Netflix/Prime Video. <br> 
+                L'application permettra aux utilisateurs de rechercher, filtrer, consulter les détails des films et recevoir des recommandations intelligentes.
+            </p>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <strong>Particularité :</strong> <br> Cette application intègre une <strong>API de recommandations intelligentes</strong> qui affiche les films similaires à celui consulté, créant ainsi une boucle infinie de découverte.
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">👥 Modalités de travail</h3>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <span class="badge success"><i class="fas fa-check"></i> Travail individuel OU en groupe (2-3 personnes)</span>
+            </p>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <span class="badge primary"><i class="fas fa-code"></i> À partir de zéro - Aucun code fourni</span>
+            </p>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <span class="badge primary"><i class="fas fa-calendar"></i> Durée : 4 à 6 semaines</span>
+            </p>
+        </section>
+
+        <!-- ===== SPÉCIFICATIONS TECHNIQUES ===== -->
+        <section class="section" id="specifications">
+            <div class="section-title">
+                <i class="fas fa-wrench"></i>
+                <h2>⚙️ Spécifications techniques</h2>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">📋 Stack technologique requis</h3>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fab fa-html5"></i></div>
+                        <h3 class="feature-title">HTML5</h3>
+                        <p class="feature-text">Structure sémantique complète</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fab fa-css3-alt"></i></div>
+                        <h3 class="feature-title">CSS3</h3>
+                        <p class="feature-text">Responsive design & animations</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fab fa-bootstrap"></i></div>
+                        <h3 class="feature-title">Bootstrap 5.3.0</h3>
+                        <p class="feature-text">Framework CSS pour composants</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fab fa-js-square"></i></div>
+                        <h3 class="feature-title">JavaScript Vanilla</h3>
+                        <p class="feature-text">Interactivité sans framework</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🔌 API externe</h3>
+            <div class="requirement-item">
+                <strong style="font-size: 1.1rem;"><i class="fas fa-database"></i> 
+                    The Movie Database (TMDB) API
+                </strong>
+                <p style="margin-top: 0.5rem; margin-bottom: 0;">
+                    Vous utiliserez l'API gratuite de TMDB pour récupérer les données des films <br> (affiches, détails, vidéos, providers de streaming).
+                </p>
+                <p style="margin-top: 0.5rem; margin-bottom: 0;">
+                    <span class="badge success">Clé API gratuite disponible : <a href="https://www.themoviedb.org/settings/api" target="_blank">https://www.themoviedb.org/settings/api</a> </span>
+                </p>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">💾 Stockage côté client</h3>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem); margin-bottom: 1.5rem;">
+                Utilisez <strong>localStorage</strong> pour sauvegarder :
+            </p>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li>Les films favoris (favoris persistants)</li>
+                <li>Les recherches récentes (historique)</li>
+                <li>Les avis et commentaires des utilisateurs</li>
+                <li>Les préférences (mode clair/sombre, langue, etc.)</li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🌍 Compatibilité navigateurs</h3>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem); margin-bottom: 1.5rem;">
+                L'application doit fonctionner sur :
+            </p>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li>Chrome/Chromium (versions récentes)</li>
+                <li>Firefox (versions récentes)</li>
+                <li>Safari (versions récentes)</li>
+                <li>Edge (versions récentes)</li>
+                <li>Navigateurs mobiles modernes</li>
+            </ul>
+        </section>
+        <!-- ===== SPÉCIFICATIONS TECHNIQUES ===== -->
+
+
+        <!-- ===== FONCTIONNALITÉS ===== -->
+        <section class="section" id="fonctionnalites">
+            <div class="section-title">
+                <i class="fas fa-star"></i>
+                <h2>✨ Fonctionnalités requises</h2>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">🔍 1. Moteur de recherche & filtrage</h3>
+            <div class="requirement-item">
+                <strong>Recherche par titre :</strong> <br> L'utilisateur peut taper le titre d'un film pour le rechercher en temps réel
+            </div>
+            <div class="requirement-item">
+                <strong>Filtrage par genre :</strong> <br> Sélectionner parmi 8+ genres (Action, Comédie, Drame, Horreur, etc.)
+            </div>
+            <div class="requirement-item">
+                <strong>Filtrage par année :</strong> <br> Sélectionner les films entre 2020 et 2026
+            </div>
+            <div class="requirement-item">
+                <strong>Filtrage par note :</strong> <br> Sélectionner une note minimum (1 à 5 étoiles)
+            </div>
+            <div class="requirement-item">
+                <strong>Réinitialiser les filtres :</strong> <br>  Un bouton pour effacer tous les filtres en un clic
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🎬 2. Affichage des films</h3>
+            <div class="requirement-item">
+                <strong>Grille responsive :</strong> <br> Affichage en cartes (4 colonnes desktop, 2 tablette, 1 mobile)
+            </div>
+            <div class="requirement-item">
+                <strong>Affiches réelles :</strong> <br> Chaque film affiche sa jaquette (image) depuis TMDB
+            </div>
+            <div class="requirement-item">
+                <strong>Informations clés :</strong> <br> Titre, année, genre, note moyenne (étoiles)
+            </div>
+            <div class="requirement-item">
+                <strong>Pagination :</strong> <br> Navigation entre les pages de résultats (8-10 films par page)
+            </div>
+            <div class="requirement-item">
+                <strong>Animations au survol :</strong> <br> Effets visuels (zoom, ombre, etc.) au passage de la souris
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📖 3. Détails du film (modal)</h3>
+            <div class="requirement-item">
+                <strong>Affiche/Poster :</strong> <br> Image haute qualité du film
+            </div>
+            <div class="requirement-item">
+                <strong>Informations complètes :</strong> <br> Titre, année, durée, genres, note
+            </div>
+            <div class="requirement-item">
+                <strong>Résumé/Synopsis :</strong> <br> Description complète du film
+            </div>
+            <div class="requirement-item">
+                <strong>Genres :</strong> <br> Liste des genres du film sous forme de badges
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🎥 4. Bande-annonce</h3>
+            <div class="requirement-item">
+                <strong>Lecteur YouTube intégré :</strong> <br> Affichage de la bande-annonce officielle
+            </div>
+            <div class="requirement-item">
+                <strong>Priorité langue :</strong> <br> Chercher d'abord le trailer en français, puis en anglais
+            </div>
+            <div class="requirement-item">
+                <strong>Gestion erreurs :</strong> <br> Message si aucune bande-annonce disponible
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📺 5. Plateformes de streaming</h3>
+            <div class="requirement-item">
+                <strong>Affichage des providers :</strong> <br> Logos des plateformes (Netflix, Prime Video, Disney+, etc.)
+            </div>
+            <div class="requirement-item">
+                <strong>Catégories :</strong> <br> Distinguer Streaming, Location, Achat
+            </div>
+            <div class="requirement-item">
+                <strong>Liens cliquables :</strong> <br> Rediriger vers la plateforme officielle
+            </div>
+            <div class="requirement-item">
+                <strong>Fallback :</strong> <br> Si aucun provider, redirection vers JustWatch
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🔥 6. Recommandations intelligentes (BONUS MAJEUR)</h3>
+            <div class="highlight-box">
+                <p style="margin-bottom: 0;">
+                    <strong>🎯 Fonctionnalité clé du projet :</strong> <br> Quand l'utilisateur ouvre un film, 
+                    l'application affiche <strong>8 films similaires</strong> recommandés par l'algorithme TMDB.
+                </p>
+            </div>
+            <div class="requirement-item">
+                <strong>Source :</strong> <br> API endpoint TMDB : <code>/movie/{id}/similar</code>
+            </div>
+            <div class="requirement-item">
+                <strong>Affichage :</strong> <br> Grille de 8 cartes avec poster, titre, note
+            </div>
+            <div class="requirement-item">
+                <strong>Interactivité :</strong> <br> Cliquer sur un film recommandé ouvre ses détails et ses propres recommandations
+            </div>
+            <div class="requirement-item">
+                <strong>UX :</strong> <br> Crée une boucle infinie de découverte (Netflix-like)
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">❤️ 7. Système de favoris</h3>
+            <div class="requirement-item">
+                <strong>Ajouter aux favoris :</strong> <br> Bouton cœur pour sauvegarder un film
+            </div>
+            <div class="requirement-item">
+                <strong>Affichage favoris :</strong> <br> Section dédiée en haut de la page
+            </div>
+            <div class="requirement-item">
+                <strong>Persistance :</strong> <br> Les favoris restent même après fermeture du navigateur
+            </div>
+            <div class="requirement-item">
+                <strong>Compteur :</strong> <br> Afficher le nombre de films favoris
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">⭐ 8. Système d'avis & notations</h3>
+            <div class="requirement-item">
+                <strong>Notation par étoiles :</strong> <br> Système 1-5 étoiles cliquable
+            </div>
+            <div class="requirement-item">
+                <strong>Commentaires :</strong> <br> Champ texte pour ajouter un avis personnel
+            </div>
+            <div class="requirement-item">
+                <strong>Affichage des avis :</strong> <br> Liste de tous les avis laissés pour le film
+            </div>
+            <div class="requirement-item">
+                <strong>Persistance :</strong> <br> Les avis sont sauvegardés dans localStorage
+            </div>
+            <div class="requirement-item">
+                <strong>Date :</strong> <br> Afficher la date de l'avis
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🌙 9. Mode clair / sombre</h3>
+            <div class="requirement-item">
+                <strong>Bouton toggle :</strong> <br> Basculer entre mode sombre (par défaut) et mode clair
+            </div>
+            <div class="requirement-item">
+                <strong>Application complète :</strong> <br> Le thème s'applique à toute l'interface
+            </div>
+            <div class="requirement-item">
+                <strong>Persistance :</strong> <br> Mémoriser la préférence de l'utilisateur
+            </div>
+            <div class="requirement-item">
+                <strong>Contraste :</strong> <br> Assurer un contraste parfait dans les deux modes
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🔍 10. Barre de recherche fixe</h3>
+            <div class="requirement-item">
+                <strong>Positionnement :</strong> <br> Navbar sticky en haut de page
+            </div>
+            <div class="requirement-item">
+                <strong>Accessibilité :</strong> <br> Accessible à tout moment pendant la navigation
+            </div>
+            <div class="requirement-item">
+                <strong>Responsive :</strong> <br> Adapté à la taille de l'écran
+            </div>
+        </section>
+
+        <!-- ===== CRITÈRES D'ACCEPTATION ===== -->
+        <section class="section" id="criteres">
+            <div class="section-title">
+                <i class="fas fa-check-circle"></i>
+                <h2>✅ Critères d'acceptation & qualité</h2>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">🎨 Design & UX</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li>
+                    <strong>Design Netflix-like :</strong> <br> Interface moderne inspirée de Netflix/Prime Video 
+                    (couleurs rouge/noir, cartes, animations fluides)
+                </li>
+                <li>
+                    <strong>Responsive Design :</strong> <br> Fonctionne parfaitement sur mobile (320px), 
+                    tablette (768px) et desktop (1920px)
+                </li>
+                <li>
+                    <strong>Accessibilité :</strong> <br> 
+                    <span class="badge success">Score Lighthouse: ≥ 95/100</span>
+                    WCAG AA minimum
+                </li>
+                <li>
+                    <strong>Contraste couleurs :</strong> <br> Ratio minimum 4.5:1 pour le texte/fond
+                </li>
+                <li>
+                    <strong>Taille des textes :</strong> <br> Minimum 0.95rem partout
+                </li>
+                <li>
+                    <strong>Navigation intuitive :</strong> <br> Facile à comprendre pour un utilisateur novice
+                </li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">⚡ Performance</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li>
+                    <strong>Lighthouse Performance :</strong> 
+                    <span class="badge success">≥ 95/100</span>
+                </li>
+                <li>
+                    <strong>Lighthouse SEO :</strong> 
+                    <span class="badge success">≥ 95/100</span>
+                </li>
+                <li>
+                    <strong>Lighthouse best practices :</strong> 
+                    <span class="badge success">≥ 95/100</span>
+                </li>
+                <li>
+                    <strong>Temps de chargement :</strong> < 3 secondes (First Contentful Paint)
+                </li>
+                <li>
+                    <strong>Optimisation images :</strong> Formats modernes, lazy loading
+                </li>
+                <li>
+                    <strong>Minification :</strong> CSS et JavaScript minifiés en production
+                </li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🐛 Qualité du code</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li>
+                    <strong>Aucune erreur console :</strong> 
+                    <span class="badge success">0 erreurs (F12 → Console)</span>
+                </li>
+                <li>
+                    <strong>Validation HTML :</strong> Score W3C Validator ≥ 90%
+                </li>
+                <li>
+                    <strong>Validation CSS :</strong> Aucune erreur CSS
+                </li>
+                <li>
+                    <strong>Code commenté :</strong> Commentaires clairs en français
+                </li>
+                <li>
+                    <strong>Structure sémantique :</strong> Utilisation correcte des balises HTML5
+                </li>
+                <li>
+                    <strong>JavaScript propre :</strong> Pas de "spaghetti code", fonctions claires
+                </li>
+                <li>
+                    <strong>Variables nommées :</strong> Noms explicites et en français/anglais cohérent
+                </li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🔒 Sécurité & données</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>HTTPS :</strong> Utiliser HTTPS partout (API TMDB requiert)</li>
+                <li><strong>Validation entrées :</strong> Valider les inputs utilisateur</li>
+                <li><strong>localStorage :</strong> Aucune donnée sensible sauvegardée</li>
+                <li><strong>CORS :</strong> Gestion correcte des requêtes cross-origin</li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📱 Responsive design - breakpoints</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Appareil</th>
+                            <th>Résolution</th>
+                            <th>Exigences</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mobile</strong></td>
+                            <td>320px - 480px</td>
+                            <td>1 colonne films, menu burger, touches larges</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Petit écran</strong></td>
+                            <td>481px - 767px</td>
+                            <td>2 colonnes films, responsive navbar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tablette</strong></td>
+                            <td>768px - 1023px</td>
+                            <td>2-3 colonnes films, layout adapté</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Desktop</strong></td>
+                            <td>1024px+</td>
+                            <td>4 colonnes films, layout optimal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🧪 Tests requis</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>Test sur navigateurs :</strong> Chrome, Firefox, Safari, Edge</li>
+                <li><strong>Test sur appareils :</strong> Desktop, Tablette, Mobile</li>
+                <li><strong>Test API :</strong> Vérifier que les appels TMDB fonctionnent</li>
+                <li><strong>Test localStorage :</strong> Données persistent après reload</li>
+                <li><strong>Test formulaires :</strong> Validation et envoi des données</li>
+                <li><strong>Test performance :</strong> Lighthouse sur 4 pages au minimum</li>
+            </ul>
+        </section>
+
+        <!-- ===== TIMELINE ===== -->
+        <section class="section" id="timeline">
+            <div class="section-title">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>📅 Timeline de développement</h2>
+            </div>
+
+            <p class="section-subtitle">Durée estimée : 4-6 semaines | 80-120 heures de travail</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-title">Semaine 1 : Maquettage & planification</div>
+                    <div class="timeline-text">
+                        <p><strong>Livrables :</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>Wireframes des pages (desktop + mobile)</li>
+                            <li>Maquette visuelle (Figma/Adobe XD)</li>
+                            <li>Définition de la palette de couleurs</li>
+                            <li>Plan du projet (kanban/gantt)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-title">Semaine 2 : Structure HTML & CSS de base</div>
+                    <div class="timeline-text">
+                        <p><strong>Livrables :</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>Structure HTML5 complète (navbar, hero, sections)</li>
+                            <li>Feuille de style CSS personnalisée</li>
+                            <li>Grid/Flexbox pour layout responsive</li>
+                            <li>Intégration Bootstrap 5.3.0</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-title">Semaine 3 : Intégration API & affichage films</div>
+                    <div class="timeline-text">
+                        <p><strong>Livrables :</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>Connexion à l'API TMDB (clé API configurée)</li>
+                            <li>Récupération et affichage des films</li>
+                            <li>Système de pagination</li>
+                            <li>Recherche par titre fonctionnelle</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-title">Semaine 4 : Filtrage & modal détails</div>
+                    <div class="timeline-text">
+                        <p><strong>Livrables :</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>Filtres par genre, année, note</li>
+                            <li>Modal pour afficher les détails du film</li>
+                            <li>Affichage bande-annonce (YouTube)</li>
+                            <li>Plateforme de streaming (providers)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-title">Semaine 5 : Favoris & recommandations</div>
+                    <div class="timeline-text">
+                        <p><strong>Livrables :</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>Système de favoris avec localStorage</li>
+                            <li>Affichage section favoris</li>
+                            <li>Recommandations intelligentes (films similaires)</li>
+                            <li>Boucle de découverte fonctionnelle</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-title">Semaine 6 : Polissage & tests</div>
+                    <div class="timeline-text">
+                        <p><strong>Livrables :</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>Mode clair/sombre</li>
+                            <li>Avis et commentaires utilisateurs</li>
+                            <li>Tests Lighthouse (100/100 visé)</li>
+                            <li>Correction des bugs et optimisations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem;">
+                <p style="margin-bottom: 0;">
+                    <strong>⏰ Important :</strong> <br> Cette timeline est une estimation. <br>
+                    Adaptez-la à votre rythme de travail. <br> Les tâches peuvent être réorganisées selon vos priorités.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== BONUS & AMÉLIORATIONS ===== -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-rocket"></i>
+                <h2>🚀 Améliorations & bonus (optionnels)</h2>
+            </div>
+
+            <p class="section-subtitle">Fonctionnalités avancées pour aller au-delà des attentes</p>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-arrow-down"></i></div>
+                        <h3 class="feature-title">Infinite scroll</h3>
+                        <p class="feature-text">Chargement automatique quand l'utilisateur scroll vers le bas <br> (au lieu de pagination)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-filter"></i></div>
+                        <h3 class="feature-title">Filtres avancés</h3>
+                        <p class="feature-text">Slider pour la note, multi-select genres, tri par popularité/date</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-magnifying-glass"></i></div>
+                        <h3class="feature-title">Autocomplétion recherche</h3class=>
+                        <p class="feature-text">Suggestions de films pendant la saisie (typeahead)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-list"></i></div>
+                        <h3 class="feature-title">Collections personnalisées</h3>
+                        <p class="feature-text">Créer des listes (À regarder, regardés, coup de cœur, etc.)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-share"></i></div>
+                        <h3 class="feature-title">Partage sur réseaux</h3>
+                        <p class="feature-text">Boutons pour partager films sur Twitter, Facebook, etc.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                        <h3 class="feature-title">Notifications</h3>
+                        <p class="feature-text">Toast notifications pour feedback utilisateur (ajouter favori, film ajouté, etc.)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-star"></i></div>
+                        <h3 class="feature-title">Système de Notation Avancé</h3>
+                        <p class="feature-text">Afficher la moyenne des avis utilisateurs, trier par note</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-language"></i></div>
+                        <h3 class="feature-title">Multi-langue</h3>
+                        <p class="feature-text">Support du français et anglais avec sélecteur de langue</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RESSOURCES ===== -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-book"></i>
+                <h2>📚 Ressources & documentation</h2>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">🔗 Documentation officielle</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">
+                    <strong>TMDB API :</strong> https://www.themoviedb.org/settings/api</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+                    <strong>MDN HTML :</strong> Guides complets sur le HTML5</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">
+                    <strong>MDN CSS :</strong> Tutoriels CSS3 et responsive design</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">
+                    <strong>MDN JavaScript :</strong> Référence complète du langage</a></li>
+                <li><a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">
+                    <strong>Bootstrap 5 :</strong> Documentation officielle du framework</a></li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🛠️ Outils recommandés</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>Éditeur de code :</strong> VS Code (gratuit), Sublime Text</li>
+                <li><strong>DevTools :</strong> F12 dans Chrome/Firefox pour debug</li>
+                <li><strong>Validation :</strong> 
+                    <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Validator</a></li>
+                <li><strong>Performance :</strong> 
+                    <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">Google Lighthouse</a></li>
+                <li><strong>Contraste couleurs :</strong> 
+                    <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">WebAIM Contrast Checker</a></li>
+                <li><strong>Responsive design :</strong> DevTools Mobile Emulation (Ctrl+Shift+M)</li>
+                <li><strong>Versioning :</strong> Git + GitHub pour collaborer</li>
+                <li><strong>Design :</strong> Figma (gratuit) pour wireframes/maquettes</li>
+            </ul>
+        </section>
+
+        <!-- ===== LIVRABLES ATTENDUS ===== -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                <h2>📦 Livrables attendus</h2>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">Fichiers à remettre</h3>
+            <div class="requirement-item">
+                <strong>index.html</strong> - Page principale avec structure complète
+            </div>
+            <div class="requirement-item">
+                <strong>style.css</strong> - Feuille de styles personnalisée
+            </div>
+            <div class="requirement-item">
+                <strong>script.js</strong> - JavaScript avec toutes les fonctionnalités
+            </div>
+            <div class="requirement-item">
+                <strong>README.md</strong> - Documentation du projet avec instructions
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">Documentation à fournir</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>Description du projet :</strong> Contexte et objectifs</li>
+                <li><strong>Fonctionnalités implémentées :</strong> Checklist du cahier des charges</li>
+                <li><strong>Architecture du code :</strong> Explication de la structure JavaScript</li>
+                <li><strong>Guide d'utilisation :</strong> Comment utiliser l'application</li>
+                <li><strong>Captures d'écran :</strong> Screenshots de l'interface</li>
+                <li><strong>Rapports Lighthouse :</strong> Screenshots des scores de performance</li>
+                <li><strong>Notes de développement :</strong> Défis rencontrés et solutions</li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">Mode de livraison</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>Dépôt Git :</strong> Projet sur GitHub (avec commits réguliers)</li>
+                <li><strong>Déploiement :</strong> Live URL sur Netlify, GitHub Pages, ou Vercel</li>
+                <li><strong>Archive :</strong> ZIP du projet complet avec tous les fichiers</li>
+            </ul>
+        </section>
+
+        <!-- ===== CRITÈRES D'ÉVALUATION ===== -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-award"></i>
+                <h2>🎖️ Critères d'évaluation (CCP 1)</h2>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétence</th>
+                            <th>Points</th>
+                            <th>Critères d'Acceptation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Maquetter une application</strong></td>
+                            <td>20%</td>
+                            <td>Wireframes/maquettes cohérentes, responsive design</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Réaliser UI avec HTML/CSS</strong></td>
+                            <td>25%</td>
+                            <td>HTML5 sémantique, CSS3 moderne, responsive, Lighthouse ≥95</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Partie dynamique (JavaScript)</strong></td>
+                            <td>25%</td>
+                            <td>Fonctionnalités opérationnelles, code propre, 0 erreur console</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gestion contenu</strong></td>
+                            <td>15%</td>
+                            <td>API TMDB intégrée, localStorage fonctionnel, données persistantes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Qualité & Performance</strong></td>
+                            <td>15%</td>
+                            <td>Tests réussis, documentation, commits Git, pas de bugs critiques</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">Notation</h3>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li><strong>Excellent (A - 90-100%) :</strong> Tous les critères + bonus implémentés</li>
+                <li><strong>Très Bon (B - 80-89%) :</strong> Tous les critères implémentés, peu de bugs</li>
+                <li><strong>Bon (C - 70-79%) :</strong> Majorité des critères, quelques bugs mineurs</li>
+                <li><strong>Acceptable (D - 60-69%) :</strong> Fonctionnalités de base présentes, bugs importants</li>
+                <li><strong>Insuffisant (F - <60%) :</strong> Manque fonctionnalités majeures ou très bugué</li>
+            </ul>
+        </section>
+
+        <!-- ===== CONCLUSION ===== -->
+        <section class="section" id="conclusion">
+            <div class="section-title">
+                <i class="fas fa-check"></i>
+                <h2>🎯 Conclusion & préparation à votre avenir</h2>
+            </div>
+
+            <div class="highlight-box">
+                <h3 style="margin-top: 0; color: var(--accent);">
+                    ✨ Plus qu'un projet, une OPPORTUNITÉ !
+                </h3>
+            </div>
+
+            <p style="font-size: clamp(1rem, 2vw, 1.1rem); margin-bottom: 1.5rem;">
+                Ce cahier des charges représente bien plus qu'une simple application web. <br> C'est une 
+                <strong>démonstration complète de vos compétences</strong> en développement front-end, 
+                couvrant les trois piliers du CCP 1 :
+            </p>
+
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem); margin-bottom: 2rem;">
+                <li>
+                    <strong>🎨 Design & UX :</strong> Créer une interface belle, ergonomique et accessible
+                </li>
+                <li>
+                    <strong>💻 Code de Qualité :</strong> Écrire du HTML/CSS/JavaScript propre et performant
+                </li>
+                <li>
+                    <strong>🚀 Capacité d'Apprentissage :</strong> Intégrer une API externe, gérer des données complexes
+                </li>
+            </ul>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🌟 Pourquoi ce projet est Important</h3>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                        <h4 class="feature-title">Portfolio Professionnel</h4>
+                        <p class="feature-text">Montrez ce projet à des recruteurs - c'est impressionnant et complet !</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h4 class="feature-title">Expérience Réelle</h4>
+                        <p class="feature-text">Vous vivez les défis réels d'un développeur : API, performance, accessibilité</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4class="feature-title">Certification Reconnue</h4class=>
+                        <p class="feature-text">Le CCP 1 est reconnu officiellement par l'État français (France Compétences)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                        <h4 class="feature-title">Base Solide pour l'Emploi</h4>
+                        <p class="feature-text">Les employeurs cherchent des développeurs avec ces compétences exactes</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">💪 Conseils pour Réussir</h3>
+            <ol style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                <li>
+                    <strong>Commencez simple, puis améliorez :</strong> D'abord les fonctionnalités de base, 
+                    puis les bonus. Ne visez pas la perfection au premier essai.
+                </li>
+                <li>
+                    <strong>Testez régulièrement :</strong> Lancez Lighthouse chaque semaine pour vérifier votre progress.
+                </li>
+                <li>
+                    <strong>Git commits réguliers :</strong> Un commit par fonctionnalité majeure. 
+                    Cela montre que vous maîtrisez le versioning.
+                </li>
+                <li>
+                    <strong>Documentez votre code :</strong> Les commentaires français aident les autres 
+                    (et vous, dans 3 mois !) à comprendre votre logique.
+                </li>
+                <li>
+                    <strong>Collaborez en groupe :</strong> Si vous travaillez en équipe, répartissez les tâches 
+                    et utilisez GitHub pour coordonner.
+                </li>
+                <li>
+                    <strong>Demandez de l'aide :</strong> Si vous êtes bloqué, posez des questions à votre formateur 
+                    ou vos camarades. C'est aussi une compétence professionnelle importante.
+                </li>
+                <li>
+                    <strong>Testez sur vrais appareils :</strong> Pas juste le responsive design du navigateur. 
+                    Testez sur des vrais téléphones/tablettes.
+                </li>
+            </ol>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🎓 Après ce projet</h3>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                Une fois ce projet terminé avec succès, vous serez prêt pour :
+            </p>
+            <ul style="font-size: clamp(0.95rem, 2vw, 1.05rem); margin-bottom: 2rem;">
+                <li><strong>CCP 2 :</strong> Les bases pour apprendre un framework frontend (React, Vue.js)</li>
+                <li><strong>CCP 3 :</strong> Vous aurez les fondations pour créer des backends (Node.js, PHP)</li>
+                <li><strong>Emploi :</strong> Vous pourrez candidater à des postes de développeur junior</li>
+                <li><strong>Freelance :</strong> Vous aurez un portfolio pour proposer vos services</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h3 style="margin-top: 0; color: var(--accent);">
+                    🚀 Dernier mot : VOUS ÊTES CAPABLE !
+                </h3>
+                <p style="font-size: clamp(0.95rem, 2vw, 1.05rem); margin-bottom: 0;">
+                    Ce projet peut sembler ambitieux, mais il est conçu pour être réalisable en 4-6 semaines 
+                    avec de la détermination. <br> Vous apprendrez énormément et vous serez TRÈS fier du résultat 
+                    final. <br> Les meilleurs développeurs ne sont pas les plus intelligents, ce sont les plus persévérants. <br> 
+                    <strong>À vous de jouer ! 💪</strong>
+                </p>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">✉️ Questions ?</h3>
+            <p style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                Consultez d'abord ce cahier des charges, puis les ressources listées, 
+                puis demandez à votre formateur. <br> C'est en résolvant les problèmes que vous apprenez le plus !
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📅 À bientôt pour la soutenance !</h3>
+            <p style="font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 600; color: var(--accent);">
+                Bonne chance à tous les stagiaires ! <br> Vous allez créer quelque chose d'extraordinaire. 
+                <i class="fas fa-star"></i>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-graduation-cap"></i> Formation</h4>
+                    <a href="#home">FilmFlow</a>
+                    <a href="#specifications">Spécifications</a>
+                    <a href="#fonctionnalites">Fonctionnalités</a>
+                    <a href="#criteres">Critères</a>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-book"></i> Ressources</h4>
+                    <a href="https://www.themoviedb.org/settings/api" target="_blank">TMDB API</a>
+                    <a href="https://getbootstrap.com/" target="_blank">Bootstrap 5</a>
+                    <a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a>
+                    <a href="https://pagespeed.web.dev/" target="_blank">Lighthouse</a>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-code"></i> Technologies</h4>
+                    <p>HTML5 • CSS3 • Bootstrap 5.3.0</p>
+                    <p>JavaScript Vanilla • API REST</p>
+                    <p>localStorage • Responsive Design</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-award"></i> Certification</h4>
+                    <p>CCP 1 - Développement Front-End</p>
+                    <p>Titre Professionnel Niveau 5</p>
+                    <p>France Compétences <span id="annes"></span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p style="margin-bottom: 0.5rem;">
+                    © <span id="annees"></span> | FilmFlow | Cahier des charges officiel
+                </p>
+                <p style="margin-bottom: 0; font-size: clamp(0.9rem, 1.8vw, 1rem); opacity: 0.8;">
+                    <strong>Fait avec ❤️ pour les stagiaires en formation développement web</strong>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BOUTON SCROLL TO TOP ===== -->
+    <button id="scrollToTop" aria-label="Retourner au haut de la page">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ===== BOOTSTRAP JS ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===== SCRIPT PERSONNALISÉ ===== -->
+    <script>
+        // ===== SCROLL TO TOP BUTTON =====
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        // Afficher le bouton quand on scroll vers le bas
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Scroller vers le haut au clic
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===== ACTIVE NAV LINK ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== CLOSE NAVBAR ON LINK CLICK =====
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navbarCollapse.classList.remove('show');
+            });
+        });
+
+        // ===== SMOOTH SCROLL POUR TOUS LES LIENS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== ANIMATION CARDS AT LOAD =====
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.feature-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // ===== ACCESSIBILITY: KEYBOARD NAVIGATION =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (e.key === 'End') {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+        });
+
+        // ===== REDUCE MOTION RESPECT =====
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            document.documentElement.style.scrollBehavior = 'auto';
+            document.querySelectorAll('*').forEach(el => {
+                el.style.animation = 'none !important';
+                el.style.transition = 'none !important';
+            });
+        }
+
+        // ===== SKIP TO CONTENT LINK (ACCESSIBILITY) =====
+        const skipLink = document.createElement('a');
+        skipLink.href = '#main';
+        skipLink.className = 'skip-link';
+        skipLink.textContent = 'Aller au contenu principal';
+        skipLink.style.cssText = `
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+        `;
+        skipLink.addEventListener('focus', () => {
+            skipLink.style.top = '0';
+        });
+        skipLink.addEventListener('blur', () => {
+            skipLink.style.top = '-40px';
+        });
+        document.body.prepend(skipLink);
+    </script>
+
+    <script>
+        // Récupère la date actuelle
+        const maintenant = new Date();
+
+        // Récupère uniquement l'année
+        const annee = maintenant.getFullYear();
+
+        // Injecte l'année dans le HTML
+        document.getElementById("annee").textContent = annee;
+    </script>
+
+    <script>
+        // Récupère la date actuelle
+        const now = new Date();
+
+        // Récupère uniquement l'année
+        const annees = maintenant.getFullYear();
+
+        // Injecte l'année dans le HTML
+        document.getElementById("annees").textContent = annee;
+    </script>
+
+    <script>
+        // Récupère la date actuelle
+        const nows = new Date();
+
+        // Récupère uniquement l'année
+        const annes = maintenant.getFullYear();
+
+        // Injecte l'année dans le HTML
+        document.getElementById("annes").textContent = annee;
+    </script>
+
+    <script>
+        // Récupère la date actuelle
+        const aujourdhui = new Date();
+
+        // Récupère uniquement l'année
+        const an = maintenant.getFullYear();
+
+        // Injecte l'année dans le HTML
+        document.getElementById("an").textContent = annee;
+    </script>
+</body>
+</html>
